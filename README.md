@@ -1,4 +1,4 @@
-# Kalendarz v1.0.5
+# Kalendarz v1.0.6
 Mój bot do zarządzania wydarzeniami
 ![calendar_icon.png](icons/calendar_icon.png)
 
@@ -90,4 +90,4 @@ Przechowuje interakcje z systemem powiadomień
 - Informacje o stanie bota są zapisywane w pliku `default.log`.
 - Informacje o pętli powiadomień są zapisywane w pliku `notification.log`.
 
-Wersja 1.0.5
+Wersja 1.0.6

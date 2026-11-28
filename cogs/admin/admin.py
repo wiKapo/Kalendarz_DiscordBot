@@ -37,7 +37,9 @@ class AdminCog(commands.Cog):
             message = Message()
             message.calendarId = calendar.id
             message.set_time(14)
-            message.message = f"**Wersja {BOT_VERSION}** - Poprawienie sprawdzania sekcji dzisiaj"  # TODO ALWAYS UPDATE ME
+            message.message = f"**Wersja {BOT_VERSION}** - Poprawienie wysyłania powiadomień o zbliżających się wydarzeniach"  # TODO ALWAYS UPDATE ME
+            message.insert_with_check()
+            message.message = f"**Wersja {BOT_VERSION}** - :warning: ***WAŻNE*** Użytkownicy blokujący wiadomości prywatne będą automatycznie usuwani z listy powiadomień."
             message.insert_with_check()
             logger.info("Sent update message")
 
