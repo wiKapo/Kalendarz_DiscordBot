@@ -171,8 +171,8 @@ class CalendarCog(commands.Cog):
 
     @cal_group.command(name="create", description="Tworzy nowy kalendarz")
     @discord.app_commands.describe(title="Tytuł kalendarza")
-    @discord.app_commands.check(check_not_dm)
     @discord.app_commands.check(check_admin)
+    @discord.app_commands.check(check_not_dm)
     async def create(self, interaction: discord.Interaction, title: str | None):
         await calendar_create(interaction, title)
 
@@ -186,6 +186,7 @@ class CalendarCog(commands.Cog):
     @discord.app_commands.describe(
         calendar_id="Numer kalendarza do aktualizacji (domyślnie kalendarz, który znajduje się na kanale)")
     @discord.app_commands.check(check_user)
+    @discord.app_commands.check(check_not_dm)
     async def update(self, interaction: discord.Interaction, calendar_id: int | None,
                      quiet: discord.app_commands.Choice[int] | None):
         await calendar_update(interaction, calendar_id, bool(not quiet or quiet.value))
@@ -195,8 +196,8 @@ class CalendarCog(commands.Cog):
         await send_error_message(interaction, error)
 
     @cal_group.command(name="delete", description="Usuwa kalendarz")
-    @discord.app_commands.check(check_not_dm)
     @discord.app_commands.check(check_admin)
+    @discord.app_commands.check(check_not_dm)
     async def delete(self, interaction: discord.Interaction):
         await calendar_delete(interaction)
 
@@ -208,6 +209,7 @@ class CalendarCog(commands.Cog):
     @discord.app_commands.describe(
         calendar_id="Numer kalendarza do edycji (domyślnie kalendarz, który znajduje się na kanale)")
     @discord.app_commands.check(check_user)
+    @discord.app_commands.check(check_not_dm)
     async def edit(self, interaction: discord.Interaction, calendar_id: int | None):
         await calendar_edit(interaction, calendar_id)
 

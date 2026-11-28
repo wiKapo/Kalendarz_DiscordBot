@@ -1,6 +1,6 @@
 # Kalendarz v1.0.5
 Mój bot do zarządzania wydarzeniami
-![cakendar_icon.png](icons/calendar_icon.png)
+![calendar_icon.png](icons/calendar_icon.png)
 
 ## Lista zmian
 ### 1.0b

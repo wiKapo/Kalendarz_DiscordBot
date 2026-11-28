@@ -3,7 +3,7 @@ from discord import Role, Interaction
 from discord.ext import commands
 
 from g.classes.message import fetch_manager_roles_for_guild, update_manager_roles_for_guild
-from g.util import check_admin, send_error_message
+from g.util import check_admin, send_error_message, check_not_dm
 
 
 class UserCog(commands.Cog):
@@ -14,6 +14,7 @@ class UserCog(commands.Cog):
 
     @user_group.command(name="set", description="Ustaw role menedżerów dla tego serwera")
     @discord.app_commands.check(check_admin)
+    @discord.app_commands.check(check_not_dm)
     async def set(self, interaction: discord.Interaction):
         roles = fetch_manager_roles_for_guild(interaction.guild)
         await interaction.response.send_modal(SetUserRoles(roles))
