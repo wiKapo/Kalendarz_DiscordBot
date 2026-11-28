@@ -9,7 +9,7 @@ from g.classes.logger import LogType, get_logger
 from g.classes.message import fetch_manager_roles_for_guild, fetch_outdated_update_messages
 from g.discord_classes import UpdateMessageView
 
-BOT_VERSION = "1.0.5"  # TODO ALWAYS UPDATE ME
+BOT_VERSION = "1.0.6"  # TODO ALWAYS UPDATE ME
 
 
 # --------- CHECKS ---------
@@ -45,13 +45,12 @@ async def check_manager(interaction: discord.Interaction) -> bool:
 
 async def check_user(interaction: discord.Interaction) -> bool:
     """
-    Checks if the user is admin or manager AND if it is called in a guild
+    Checks if the user is an admin or a manager
     """
-    if not check_dm(interaction):
-        if await check_admin(interaction):
-            return True
-        if await check_manager(interaction):
-            return True
+    if await check_admin(interaction):
+        return True
+    if await check_manager(interaction):
+        return True
     return False
 
 

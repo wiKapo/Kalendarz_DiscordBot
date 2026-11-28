@@ -1,6 +1,7 @@
 import discord
 
-from g.classes.calendar import Calendar, remove_all_notifications_from_user, fetch_all_notification_calendar_ids_for_user
+from g.classes.calendar import Calendar, remove_all_notifications_from_user, \
+    fetch_all_notification_calendar_ids_for_user
 from g.classes.logger import get_logger, LogType
 from g.discord_classes import UniversalButton
 
@@ -32,10 +33,13 @@ async def update_notification(interaction: discord.Interaction):
         logger.info(f"Adding notifications for calendar #{calendar.id}")
         calendar.add_notification(interaction.user.id)
         await interaction.response.send_message(
-            "Będziesz otrzymywał powiadomienia o nadchodzących wydarzeniach z tego kalendarza\n"
-            "Powiadomienia będą wysyłane w dniu lub dzień przed wydarzeniem.\n"
-            "W niedzielę będzie wysłane większe powiadomienie, które zawierać będzie również wydarzenia z najbliższego i następnego tygodnia\n"
-            "Powiadomienia będą wykonywane jako wiadomość prywatna od kalendarza, które będą przychodzić o godzinie 7:00",
+            "## Zapisano na powiadomienia z kalendarza!\n"
+            "**Kiedy:** codziennie o **7:00** w wiadomości prywatnej (DM).\n"
+            "**Zakres:** powiadomienia na dany dzień i dzień kolejny (w niedziele podsumowanie na 2 tygodnie w przód).\n\n"
+            "> :warning: **Wymagane uprawnienie**\n"
+            "> Aby bot mógł dostarczyć powiadomienie, musisz zezwolić na prywatne wiadomości z tego serwera:\n"
+            "> Kliknij **nazwę serwera** (u góry po lewej) ➔ **Ustawienia prywatności** ➔ włącz **Prywatne wiadomości**.\n"
+            "> *Jeśli bot napotka zablokowane wiadomości, automatycznie usunie Cię z listy osób do powiadamiania*.",
             ephemeral=True)
 
 

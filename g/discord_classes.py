@@ -81,7 +81,7 @@ class UpdateMessageView(discord.ui.View):
         self.add_item(UniversalButton(label="Pokaż ostatnie zmiany", style=discord.ButtonStyle.primary,
                                       action=show_messages))
         if self.role:
-            self.add_item(UniversalButton(label="Otrzymuj powiadomienia o aktualizacji kalendarza",
+            self.add_item(UniversalButton(label="Otrzymuj powiadomienia o zmianach w kalendarzu",
                                           style=discord.ButtonStyle.secondary,
                                           action=self.get_ping_role))
 
@@ -93,7 +93,7 @@ class UpdateMessageView(discord.ui.View):
                 logger.info(f"{interaction.user.name} unsubscribed from calendar updates")
                 await interaction.user.remove_roles(role)
                 await interaction.response.send_message(
-                    "Nie będziesz już otrzymywał powiadomień o aktualizacjach tego kalendarza", ephemeral=True)
+                    "Nie będziesz już otrzymywał powiadomień o zmianach tego kalendarza", ephemeral=True)
             else:
                 logger.info(f"{interaction.user.name} subscribed to calendar updates")
                 await interaction.user.add_roles(role)
